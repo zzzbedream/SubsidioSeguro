@@ -1,0 +1,31 @@
+// Prisma schema for SubsidioSeguro audit logs
+// Only stores non-sensitive data: txHash, compositeKey, timestamps
+// ZERO personal data per SERNAC compliance
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Audit log for registered nullifiers.
+/// Contains ONLY anonymous blockchain data — no PII.
+model AuditLog {
+  id             String   @id @default(cuid())
+  txHash         String   @unique
+  compositeKey   String
+  nullifierHash  String
+  idTramiteHash  String
+  gasUsed        String
+  blockNumber    Int
+  apiKeyId       String   // Truncated key identifier (e.g. "key_muni...")
+  createdAt      DateTime @default(now())
+
+  @@index([compositeKey])
+  @@index([apiKeyId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

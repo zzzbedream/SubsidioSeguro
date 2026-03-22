@@ -1,0 +1,40 @@
+# ─── Dependencies ─────────────────────────────────────────────────
+node_modules/
+
+# ─── Hardhat ──────────────────────────────────────────────────────
+artifacts/
+cache/
+typechain-types/
+
+# ─── CRITICAL: Environment files (NEVER commit these) ────────────
+# Bots scan GitHub 24/7 for private keys. Triple-check this works.
+.env
+.env.local
+.env.production
+.env.*.local
+backend/.env
+frontend/.env
+dashboard/.env
+**/.env
+
+# ─── Build outputs ───────────────────────────────────────────────
+dist/
+build/
+
+# ─── Coverage ────────────────────────────────────────────────────
+coverage/
+coverage.json
+
+# ─── OS ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── IDE ─────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ─── Audit outputs ──────────────────────────────────────────────
+audit/slither-output.json
+audit/slither-output.sarif
+audit/mythril-output.json
+*.db
